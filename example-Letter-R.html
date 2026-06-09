@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI Glossary · Letter R</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     AI GLOSSARY · LETTER R — LinkedIn carousel (1080 × 1350)
+     Light "engineering paper" theme · ivory + ink + violet
+     Space Grotesk (display) · Inter (body) · JetBrains Mono (labels)
+     Theme: the 11 R's that take you from Level 0 → Level 1
+     ========================================================= */
+
+  :root {
+    --paper: #F4F1EA;          /* warm ivory */
+    --paper-card: #FBFAF6;     /* lighter card */
+    --ink: #1A1916;            /* warm near-black */
+    --ink-2: #3C3933;
+    --muted: #6E6A60;
+    --dim: #9C968A;
+    --line: rgba(26,25,22,0.12);
+    --line-strong: rgba(26,25,22,0.24);
+    --accent: #5A33E0;         /* violet — R sits in the M–R range */
+    --accent-ink: #43249E;     /* darker violet for text on paper */
+    --accent-soft: rgba(90,51,224,0.08);
+    --accent-line: rgba(90,51,224,0.32);
+    --pad: 96px;
+    --radius: 22px;
+  }
+
+  html, body { margin: 0; background: #E7E2D8; color: var(--ink); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  /* ---- Shared slide chrome ---- */
+  section {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* faint dot grid texture */
+  section::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(26,25,22,0.06) 1.2px, transparent 1.2px);
+    background-size: 30px 30px;
+    background-position: -1px -1px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at 50% 35%, black 0%, black 45%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 0%, black 45%, transparent 85%);
+  }
+
+  /* ---- Top bar ---- */
+  .topbar {
+    position: absolute;
+    top: 64px; left: var(--pad); right: var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+  .topbar .brand { display: inline-flex; align-items: center; gap: 13px; }
+  .topbar .counter { color: var(--dim); }
+  .topbar .counter b { color: var(--ink); font-weight: 600; }
+
+  /* level mark — three rising bars, last one violet (the "level up") */
+  .levelmark { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .levelmark i { width: 5px; background: var(--ink); border-radius: 1.5px; display: block; }
+  .levelmark i:nth-child(1) { height: 8px; }
+  .levelmark i:nth-child(2) { height: 14px; }
+  .levelmark i:nth-child(3) { height: 20px; background: var(--accent); }
+
+  /* ---- Bottom bar ---- */
+  .botbar {
+    position: absolute;
+    bottom: 64px; left: var(--pad); right: var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--dim);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+  .botbar .swipe { display: inline-flex; gap: 11px; align-items: center; color: var(--muted); }
+  .botbar .swipe svg { width: 16px; height: 16px; }
+
+  /* =========================================================
+     INVERTED (ink) SLIDES — divider + recap punch slides
+     ========================================================= */
+  section.invert { background: var(--ink); color: var(--paper); }
+  section.invert::before {
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1.2px, transparent 1.2px);
+  }
+  .invert .topbar { color: rgba(244,241,234,0.55); }
+  .invert .topbar .counter { color: rgba(244,241,234,0.45); }
+  .invert .topbar .counter b { color: var(--paper); }
+  .invert .levelmark i { background: rgba(244,241,234,0.85); }
+  .invert .levelmark i:nth-child(3) { background: #A98BFF; }
+  .invert .botbar { color: rgba(244,241,234,0.45); }
+  .invert .botbar .swipe { color: rgba(244,241,234,0.7); }
+
+  /* =========================================================
+     COVER
+     ========================================================= */
+  .cover .megaR {
+    position: absolute;
+    top: 33%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 560px;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    z-index: 1;
+  }
+  .cover .megaR span {
+    position: relative;
+  }
+  /* paper scrim so the headline stays legible over the R */
+  .cover .scrim {
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 660px;
+    background: linear-gradient(to top, var(--paper) 46%, rgba(244,241,234,0.92) 64%, transparent 100%);
+    z-index: 2; pointer-events: none;
+  }
+  /* level tick under the R */
+  .cover .ticks {
+    position: absolute;
+    top: 56%; left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: flex-end; gap: 10px;
+    z-index: 3;
+  }
+  .cover .ticks i { width: 14px; background: var(--ink); border-radius: 2px; opacity: 0.18; }
+  .cover .ticks i.on { background: var(--accent); opacity: 1; }
+
+  .cover-brand {
+    position: absolute;
+    top: 64px; left: var(--pad);
+    z-index: 4;
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .cover .toptag {
+    position: absolute;
+    top: 64px; right: var(--pad);
+    z-index: 4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
+  }
+
+  .cover .headline {
+    position: absolute;
+    bottom: 200px; left: var(--pad); right: var(--pad);
+    z-index: 4;
+  }
+  .cover .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    padding: 9px 16px; border-radius: 999px;
+    margin-bottom: 30px;
+  }
+  .cover .headline h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 84px;
+    line-height: 1.0;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 880px;
+    text-wrap: balance;
+  }
+  .cover .headline h1 em {
+    font-style: normal;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .cover .headline p {
+    margin: 26px 0 0;
+    color: var(--muted);
+    font-size: 24px;
+    line-height: 1.5;
+    max-width: 760px;
+    font-weight: 400;
+  }
+  .cover .headline p b { color: var(--ink); font-weight: 600; }
+
+  /* =========================================================
+     CONCEPT (term) SLIDE
+     ========================================================= */
+  .concept .body {
+    position: absolute;
+    top: 168px; left: var(--pad); right: var(--pad);
+    z-index: 3;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    padding: 9px 16px;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    margin-bottom: 30px;
+  }
+  .tag .fam { color: var(--dim); }
+  .concept .term {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 150px;
+    line-height: 0.9;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .concept .term.smaller { font-size: 118px; }
+  .concept .term.smallest { font-size: 100px; }
+  .concept .expansion {
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    font-weight: 500;
+  }
+  .concept .definition {
+    margin: 48px 0 0;
+    font-size: 39px;
+    line-height: 1.34;
+    font-weight: 500;
+    color: var(--ink-2);
+    max-width: 880px;
+    text-wrap: pretty;
+    letter-spacing: -0.012em;
+  }
+  .definition .hl {
+    color: var(--accent-ink);
+    font-weight: 600;
+    background-image: linear-gradient(transparent 66%, rgba(90,51,224,0.16) 66%);
+  }
+
+  /* used-in pills */
+  .used-in {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 548px;
+    z-index: 3;
+  }
+  .used-in .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 16px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; max-width: 860px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper-card);
+    color: var(--ink-2);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); flex: 0 0 auto; }
+
+  /* =========================================================
+     DIAGRAM CARD
+     ========================================================= */
+  .diagram {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 158px;
+    height: 322px;
+    z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .diagram .frame {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: var(--radius);
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5);
+    overflow: hidden;
+  }
+  .diagram .frame::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(26,25,22,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,25,22,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 50% 50%, black 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 0%, transparent 78%);
+  }
+  .diagram .label {
+    position: absolute;
+    bottom: 14px; right: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* nodes + arrows */
+  .node {
+    position: absolute;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0.04em;
+    box-shadow: 0 3px 10px -6px rgba(26,25,22,0.4);
+  }
+  .node.accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 6px 18px -10px rgba(90,51,224,0.6); }
+  .node.muted { color: var(--muted); }
+  .arrow {
+    position: absolute;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+  .arrow::after {
+    content: "";
+    position: absolute;
+    right: -1px; top: -3px;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--accent);
+    border-top: 2px solid var(--accent);
+    transform: rotate(45deg);
+  }
+
+  /* =========================================================
+     TOOLS-NEXT DIVIDER (inverted)
+     ========================================================= */
+  .divider .wrap {
+    position: absolute;
+    inset: var(--pad);
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 3;
+  }
+  .divider .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #A98BFF;
+    margin-bottom: 28px;
+  }
+  .divider h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 128px; line-height: 0.94; font-weight: 700; letter-spacing: -0.035em;
+    color: var(--paper);
+  }
+  .divider h2 em { font-style: normal; color: #A98BFF; }
+  .divider p {
+    margin: 40px 0 0;
+    font-size: 32px; line-height: 1.4; font-weight: 400;
+    color: rgba(244,241,234,0.72);
+    max-width: 740px;
+    text-wrap: pretty;
+  }
+  .divider p b { color: var(--paper); font-weight: 600; }
+  .divider .rule {
+    margin-top: 44px; width: 120px; height: 4px; border-radius: 2px;
+    background: #A98BFF;
+  }
+  .divider .count {
+    position: absolute;
+    bottom: var(--pad); right: var(--pad);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 200px; font-weight: 700; line-height: 0.8;
+    color: rgba(169,139,255,0.14);
+    z-index: 2; letter-spacing: -0.04em;
+  }
+
+  /* =========================================================
+     TOOL SPOTLIGHT (Redis)
+     ========================================================= */
+  .tool .body {
+    position: absolute;
+    top: 168px; left: var(--pad); right: var(--pad);
+    z-index: 3;
+  }
+  .tool .kind {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-ink);
+    padding: 9px 16px;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    margin-bottom: 30px;
+  }
+  .tool .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 134px; line-height: 0.9; font-weight: 700; letter-spacing: -0.04em; margin: 0;
+    color: var(--ink);
+  }
+  .tool .tagline {
+    margin-top: 14px; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 22px;
+  }
+  .tool .what {
+    margin-top: 48px; font-size: 33px; line-height: 1.38; font-weight: 500;
+    color: var(--ink-2); max-width: 580px; text-wrap: pretty; letter-spacing: -0.01em;
+  }
+  .tool .what .hl { color: var(--accent-ink); font-weight: 600; }
+  .tool .logo-slot {
+    position: absolute;
+    top: 188px; right: var(--pad);
+    width: 330px; height: 132px;
+    z-index: 4;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--paper-card);
+    box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5);
+    overflow: hidden;
+  }
+  .tool .logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 26px 32px; box-sizing: border-box; }
+  .tool .card {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 200px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-card);
+    box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5);
+    padding: 40px 44px;
+    z-index: 3;
+  }
+  .tool .card .row { display: flex; gap: 40px; }
+  .tool .card .col { flex: 1; }
+  .tool .card h4 {
+    margin: 0 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.2em; color: var(--accent-ink); text-transform: uppercase;
+  }
+  .tool .card p { margin: 0; font-size: 23px; line-height: 1.42; color: var(--ink-2); font-weight: 500; letter-spacing: -0.005em; }
+
+  /* creator spotlight — reuses .tool layout with a circular avatar */
+  .creator .name { font-size: 96px; max-width: 640px; }
+  .creator .avatar {
+    position: absolute;
+    top: 176px; right: var(--pad);
+    width: 212px; height: 212px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--paper-card);
+    box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5);
+    overflow: hidden; z-index: 4;
+  }
+  .creator .avatar image-slot { width: 100%; height: 100%; display: block; }
+
+  /* =========================================================
+     RECAP (inverted)
+     ========================================================= */
+  .recap .head {
+    position: absolute;
+    top: 150px; left: var(--pad); right: var(--pad);
+    z-index: 3;
+  }
+  .recap h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 84px; line-height: 0.98; font-weight: 700; letter-spacing: -0.035em;
+    color: var(--paper);
+  }
+  .recap h2 em { font-style: normal; color: #A98BFF; }
+  .recap .sub {
+    margin-top: 20px; color: rgba(244,241,234,0.68); font-size: 23px; max-width: 760px;
+  }
+  .recap-grid {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    top: 388px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    z-index: 3;
+  }
+  .recap-grid .item {
+    border: 1px solid rgba(244,241,234,0.14);
+    border-radius: 14px;
+    padding: 17px 20px;
+    background: rgba(244,241,234,0.04);
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  .recap-grid .item .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: #A98BFF; letter-spacing: 0.12em; min-width: 26px;
+  }
+  .recap-grid .item .t { font-family: 'Space Grotesk', sans-serif; font-size: 25px; font-weight: 600; letter-spacing: -0.01em; color: var(--paper); }
+  .recap-grid .item .d {
+    font-size: 14px; color: rgba(244,241,234,0.5); margin-left: auto;
+    font-family: 'JetBrains Mono', monospace; text-transform: lowercase; letter-spacing: 0;
+  }
+  .recap-grid .item.tool { border-color: rgba(169,139,255,0.4); background: rgba(169,139,255,0.08); }
+  .recap-grid .item.tool .t { color: #C9B6FF; }
+
+  .recap .cta {
+    position: absolute;
+    left: var(--pad); right: var(--pad);
+    bottom: 130px;
+    z-index: 3;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(244,241,234,0.16);
+    padding-top: 32px;
+  }
+  .recap .cta .left {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--paper);
+  }
+  .recap .cta .left .hint {
+    display: block; margin-top: 8px;
+    font-size: 15px; color: rgba(244,241,234,0.5);
+    font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 500;
+  }
+  .recap .cta .next {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 18px 26px; border-radius: 14px;
+    background: var(--accent); color: #FFFFFF;
+    font-weight: 600; font-size: 22px; letter-spacing: -0.01em;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .recap .cta .next .S { font-weight: 700; font-size: 30px; line-height: 1; padding: 0 2px; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1080" height="1350">
+
+  <!-- ===================== 01 · COVER ===================== -->
+  <section class="cover" data-screen-label="01 Cover">
+    <div class="cover-brand"><span class="levelmark"><i></i><i></i><i></i></span>AI GLOSSARY · A→Z</div>
+    <div class="toptag">LETTER R</div>
+
+    <div class="megaR"><span>R</span></div>
+    <div class="scrim"></div>
+
+    <div class="headline">
+      <span class="chip"><span class="levelmark"><i></i><i></i><i></i></span>LV.0 → LV.1 · AI ENGINEER</span>
+      <h1>The 11 R&#x2019;s that move you from <em>Level&nbsp;0&nbsp;&rarr;&nbsp;1</em> AI engineer.</h1>
+      <p>RAG, ReAct, Reranker &amp; more — <b>plain-English</b> definitions, one swipe each. Plus the one tool the whole stack runs on.</p>
+    </div>
+
+    <div class="botbar">
+      <span>01 / 17</span>
+      <span class="swipe">Swipe
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · RNN ===================== -->
+  <section class="concept" data-screen-label="02 RNN">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · FOUNDATIONS</span>
+      <span class="counter">TERM <b>01</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Recurrent Neural Network <span class="fam">· foundations</span></span>
+      <h2 class="term">RNN</h2>
+      <div class="expansion">sequence → hidden state → sequence</div>
+      <p class="definition">A network that <span class="hl">remembers what came before</span> — each step feeds its own output back in. The pre-Transformer way to model sequences.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node" style="left:70px; top:96px; width:90px; height:90px; flex-direction:column;"><div style="font-size:11px; color:var(--dim);">t-1</div><div style="font-size:22px; font-weight:600;">h</div></div>
+        <div class="arrow" style="left:160px; top:140px; width:58px;"></div>
+        <div class="node accent" style="left:218px; top:96px; width:90px; height:90px; flex-direction:column;"><div style="font-size:11px;">t</div><div style="font-size:22px; font-weight:600;">h</div></div>
+        <div class="arrow" style="left:308px; top:140px; width:58px;"></div>
+        <div class="node" style="left:366px; top:96px; width:90px; height:90px; flex-direction:column;"><div style="font-size:11px; color:var(--dim);">t+1</div><div style="font-size:22px; font-weight:600;">h</div></div>
+        <div class="arrow" style="left:456px; top:140px; width:58px;"></div>
+        <div class="node" style="left:514px; top:96px; width:90px; height:90px; flex-direction:column;"><div style="font-size:11px; color:var(--dim);">t+2</div><div style="font-size:22px; font-weight:600;">h</div></div>
+        <div class="arrow" style="left:604px; top:140px; width:58px;"></div>
+        <div class="node" style="left:662px; top:96px; width:90px; height:90px; flex-direction:column;"><div style="font-size:11px; color:var(--dim);">t+3</div><div style="font-size:22px; font-weight:600;">h</div></div>
+        <div style="position:absolute; left:233px; top:62px; width:60px; height:30px; border:2px solid var(--accent); border-bottom:0; border-radius:30px 30px 0 0; opacity:0.7;"></div>
+        <div style="position:absolute; left:226px; top:40px; font-family:'JetBrains Mono'; font-size:11px; color:var(--accent-ink); letter-spacing:.14em;">memory</div>
+        <span class="label">unrolled across time</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Time-series</span>
+        <span class="pill"><span class="dot"></span>Legacy NLP</span>
+        <span class="pill"><span class="dot"></span>Speech recognition</span>
+      </div>
+    </div>
+    <div class="botbar"><span>02 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 03 · ReLU ===================== -->
+  <section class="concept" data-screen-label="03 ReLU">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · FOUNDATIONS</span>
+      <span class="counter">TERM <b>02</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Rectified Linear Unit <span class="fam">· foundations</span></span>
+      <h2 class="term">ReLU</h2>
+      <div class="expansion">f(x) = max(0, x)</div>
+      <p class="definition">The default <span class="hl">on/off switch</span> inside modern neural nets. Negatives become 0, positives pass through. Simple, fast, everywhere.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame" style="display:flex; align-items:center; justify-content:center;">
+        <div style="position:relative; width:420px; height:200px;">
+          <div style="position:absolute; left:0; top:50%; width:100%; height:2px; background:var(--line-strong);"></div>
+          <div style="position:absolute; left:50%; top:0; height:100%; width:2px; background:var(--line-strong);"></div>
+          <div style="position:absolute; left:0; top:50%; width:50%; height:3px; background:var(--accent); transform:translateY(-1.5px); opacity:0.85;"></div>
+          <div style="position:absolute; left:50%; top:0; width:2px; height:100%;">
+            <div style="position:absolute; left:0; bottom:50%; width:200px; height:3px; background:var(--accent); transform-origin:left center; transform:rotate(-45deg);"></div>
+          </div>
+          <div style="position:absolute; left:0; bottom:-24px; font-family:'JetBrains Mono'; font-size:11px; color:var(--dim);">x &lt; 0 → 0</div>
+          <div style="position:absolute; right:0; bottom:-24px; font-family:'JetBrains Mono'; font-size:11px; color:var(--dim); text-align:right;">x ≥ 0 → x</div>
+          <div style="position:absolute; left:52%; top:-22px; font-family:'JetBrains Mono'; font-size:11px; color:var(--accent-ink);">f(x)</div>
+        </div>
+        <span class="label">activation function</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>CNNs</span>
+        <span class="pill"><span class="dot"></span>Transformers</span>
+        <span class="pill"><span class="dot"></span>Almost every deep net</span>
+      </div>
+    </div>
+    <div class="botbar"><span>03 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 04 · RL ===================== -->
+  <section class="concept" data-screen-label="04 RL">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · LEARNING</span>
+      <span class="counter">TERM <b>03</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Reinforcement Learning <span class="fam">· learning</span></span>
+      <h2 class="term">RL</h2>
+      <div class="expansion">agent · environment · reward</div>
+      <p class="definition">An agent learns by <span class="hl">trial, error, and reward</span> — no labelled data, just signals from the world about what worked.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node accent" style="left:160px; top:50%; transform:translateY(-50%); width:160px; height:80px;">AGENT</div>
+        <div class="node" style="right:160px; top:50%; transform:translateY(-50%); width:200px; height:80px;">ENVIRONMENT</div>
+        <div class="arrow" style="left:320px; top:74px; width:340px;"></div>
+        <div style="position:absolute; left:430px; top:52px; font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); letter-spacing:.2em;">ACTION →</div>
+        <div class="arrow" style="left:320px; top:206px; width:340px; transform:rotate(180deg);"></div>
+        <div style="position:absolute; left:372px; top:216px; font-family:'JetBrains Mono'; font-size:12px; color:var(--accent-ink); letter-spacing:.2em;">← REWARD · STATE</div>
+        <span class="label">trial → error → reward</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Game-playing AI</span>
+        <span class="pill"><span class="dot"></span>Robotics</span>
+        <span class="pill"><span class="dot"></span>Recommenders</span>
+      </div>
+    </div>
+    <div class="botbar"><span>04 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 05 · RLHF ===================== -->
+  <section class="concept" data-screen-label="05 RLHF">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · ALIGNMENT</span>
+      <span class="counter">TERM <b>04</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Reinforcement Learning · Human Feedback <span class="fam">· alignment</span></span>
+      <h2 class="term smaller">RLHF</h2>
+      <div class="expansion">human preference → reward → policy</div>
+      <p class="definition">Teach a model to <span class="hl">prefer answers humans rated better</span>. The technique behind every chat assistant that doesn&#x2019;t sound unhinged.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node muted" style="left:50px; top:50%; transform:translateY(-50%); width:118px; height:54px;">A · B · C</div>
+        <div class="arrow" style="left:168px; top:50%; width:54px;"></div>
+        <div class="node accent" style="left:222px; top:50%; transform:translateY(-50%); width:150px; height:54px;">HUMAN RANK</div>
+        <div class="arrow" style="left:372px; top:50%; width:54px;"></div>
+        <div class="node" style="left:426px; top:50%; transform:translateY(-50%); width:160px; height:54px;">REWARD MODEL</div>
+        <div class="arrow" style="left:586px; top:50%; width:54px;"></div>
+        <div class="node accent" style="left:640px; top:50%; transform:translateY(-50%); width:158px; height:54px;">POLICY · LLM</div>
+        <div style="position:absolute; left:283px; top:50%; width:2px; height:96px; background:linear-gradient(180deg, var(--accent), transparent); opacity:.6;"></div>
+        <div style="position:absolute; left:283px; top:calc(50% + 94px); width:436px; height:2px; background:var(--accent); opacity:.5;"></div>
+        <div style="position:absolute; left:717px; top:50%; width:2px; height:96px; background:linear-gradient(180deg, transparent, var(--accent)); opacity:.6;"></div>
+        <span class="label">align via preference</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Chat assistants</span>
+        <span class="pill"><span class="dot"></span>Safety alignment</span>
+        <span class="pill"><span class="dot"></span>Instruction tuning</span>
+      </div>
+    </div>
+    <div class="botbar"><span>05 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 06 · Reasoning ===================== -->
+  <section class="concept" data-screen-label="06 Reasoning">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · INFERENCE</span>
+      <span class="counter">TERM <b>05</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Inference-time thinking <span class="fam">· inference</span></span>
+      <h2 class="term smaller">Reasoning</h2>
+      <div class="expansion">think · then · answer</div>
+      <p class="definition">When a model <span class="hl">thinks step-by-step</span> before answering — spending more compute on harder questions. The o1 / o3 generation.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node muted" style="left:34px; top:50%; transform:translateY(-50%); width:128px; height:54px;">PROMPT</div>
+        <div class="arrow" style="left:162px; top:50%; width:48px;"></div>
+        <div class="node" style="left:210px; top:50%; transform:translateY(-50%); width:108px; height:54px;">step · 1</div>
+        <div class="arrow" style="left:318px; top:50%; width:30px;"></div>
+        <div class="node" style="left:348px; top:50%; transform:translateY(-50%); width:108px; height:54px;">step · 2</div>
+        <div class="arrow" style="left:456px; top:50%; width:30px;"></div>
+        <div class="node" style="left:486px; top:50%; transform:translateY(-50%); width:108px; height:54px;">step · 3</div>
+        <div class="arrow" style="left:594px; top:50%; width:30px;"></div>
+        <div class="node accent" style="left:624px; top:50%; transform:translateY(-50%); width:140px; height:54px;">ANSWER</div>
+        <span class="label">chain-of-thought</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Math &amp; code</span>
+        <span class="pill"><span class="dot"></span>Agents</span>
+        <span class="pill"><span class="dot"></span>Multi-step planning</span>
+      </div>
+    </div>
+    <div class="botbar"><span>06 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 07 · RAG ===================== -->
+  <section class="concept" data-screen-label="07 RAG">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · RETRIEVAL</span>
+      <span class="counter">TERM <b>06</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Retrieval-Augmented Generation <span class="fam">· retrieval</span></span>
+      <h2 class="term">RAG</h2>
+      <div class="expansion">retrieve · augment · generate</div>
+      <p class="definition">Let the model <span class="hl">look things up</span> before it answers — so replies stay grounded in your data, not its training set.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node" style="left:40px; top:50%; transform:translateY(-50%); width:118px; height:60px;">QUERY</div>
+        <div class="arrow" style="left:158px; top:50%; width:86px;"></div>
+        <div class="node accent" style="left:244px; top:50%; transform:translateY(-50%); width:150px; height:60px;">RETRIEVER</div>
+        <div class="arrow" style="left:394px; top:50%; width:84px;"></div>
+        <div class="node muted" style="left:478px; top:38px; width:118px; height:36px;">DOC · 01</div>
+        <div class="node muted" style="left:478px; top:80px; width:118px; height:36px;">DOC · 02</div>
+        <div class="node muted" style="left:478px; top:122px; width:118px; height:36px;">DOC · 03</div>
+        <div class="node muted" style="left:478px; top:164px; width:118px; height:36px;">DOC · 04</div>
+        <div class="arrow" style="left:600px; top:50%; width:48px;"></div>
+        <div class="node accent" style="left:648px; top:50%; transform:translateY(-50%); width:116px; height:60px;">LLM</div>
+        <div class="arrow" style="left:766px; top:50%; width:42px;"></div>
+        <div class="node" style="left:808px; top:50%; transform:translateY(-50%); width:54px; height:60px; font-size:20px; color:var(--accent-ink);">✓</div>
+        <span class="label">retrieve → generate</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Doc chatbots</span>
+        <span class="pill"><span class="dot"></span>Internal search</span>
+        <span class="pill"><span class="dot"></span>Support agents</span>
+      </div>
+    </div>
+    <div class="botbar"><span>07 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 08 · Reranker (NEW) ===================== -->
+  <section class="concept" data-screen-label="08 Reranker">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · RETRIEVAL</span>
+      <span class="counter">TERM <b>07</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Cross-Encoder Reranker <span class="fam">· retrieval</span></span>
+      <h2 class="term smaller">Reranker</h2>
+      <div class="expansion">score → re-order → top-k</div>
+      <p class="definition">A second-pass scorer that <span class="hl">re-orders retrieved chunks</span> by true relevance — the cheapest upgrade to almost any RAG pipeline.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <!-- left: unordered candidates -->
+        <div class="node muted" style="left:50px; top:34px; width:150px; height:38px; justify-content:space-between; padding:0 16px;">doc · 04 <span style="color:var(--dim);">0.31</span></div>
+        <div class="node muted" style="left:50px; top:80px; width:150px; height:38px; justify-content:space-between; padding:0 16px;">doc · 01 <span style="color:var(--dim);">0.52</span></div>
+        <div class="node muted" style="left:50px; top:126px; width:150px; height:38px; justify-content:space-between; padding:0 16px;">doc · 07 <span style="color:var(--dim);">0.44</span></div>
+        <div class="node muted" style="left:50px; top:172px; width:150px; height:38px; justify-content:space-between; padding:0 16px;">doc · 02 <span style="color:var(--dim);">0.88</span></div>
+        <div style="position:absolute; left:50px; top:14px; font-family:'JetBrains Mono'; font-size:11px; color:var(--dim); letter-spacing:.14em;">CANDIDATES</div>
+        <div class="arrow" style="left:206px; top:50%; width:64px;"></div>
+        <!-- center reranker -->
+        <div class="node accent" style="left:270px; top:50%; transform:translateY(-50%); width:150px; height:104px; flex-direction:column;"><div style="font-size:11px; letter-spacing:.16em;">RE-RANKER</div><div style="font-size:13px; margin-top:6px; color:var(--muted);">relevance</div></div>
+        <div class="arrow" style="left:420px; top:50%; width:64px;"></div>
+        <!-- right: ordered top-k -->
+        <div class="node accent" style="left:484px; top:34px; width:160px; height:38px; justify-content:space-between; padding:0 16px;">doc · 02 <span>0.95</span></div>
+        <div class="node" style="left:484px; top:80px; width:160px; height:38px; justify-content:space-between; padding:0 16px;">doc · 01 <span style="color:var(--muted);">0.71</span></div>
+        <div class="node" style="left:484px; top:126px; width:160px; height:38px; justify-content:space-between; padding:0 16px;">doc · 07 <span style="color:var(--muted);">0.40</span></div>
+        <div style="position:absolute; left:484px; top:14px; font-family:'JetBrains Mono'; font-size:11px; color:var(--accent-ink); letter-spacing:.14em;">TOP-K, RE-ORDERED</div>
+        <span class="label">precision over recall</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Better RAG</span>
+        <span class="pill"><span class="dot"></span>Search relevance</span>
+        <span class="pill"><span class="dot"></span>Cross-encoders</span>
+      </div>
+    </div>
+    <div class="botbar"><span>08 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 09 · ReAct (NEW) ===================== -->
+  <section class="concept" data-screen-label="09 ReAct">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · AGENTS</span>
+      <span class="counter">TERM <b>08</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Reason + Act <span class="fam">· agents</span></span>
+      <h2 class="term smaller">ReAct</h2>
+      <div class="expansion">thought · action · observation</div>
+      <p class="definition">Let the model <span class="hl">reason and take actions in a loop</span> — think, call a tool, observe, repeat. The blueprint behind most agents.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node accent" style="left:70px; top:50%; transform:translateY(-50%); width:150px; height:70px;">THOUGHT</div>
+        <div class="arrow" style="left:220px; top:50%; width:58px;"></div>
+        <div class="node" style="left:278px; top:50%; transform:translateY(-50%); width:150px; height:70px;">ACTION</div>
+        <div class="arrow" style="left:428px; top:50%; width:58px;"></div>
+        <div class="node" style="left:486px; top:50%; transform:translateY(-50%); width:170px; height:70px;">OBSERVATION</div>
+        <!-- loop back -->
+        <div style="position:absolute; left:145px; top:50%; width:2px; height:78px; background:var(--accent); opacity:.45;"></div>
+        <div style="position:absolute; left:145px; top:calc(50% + 76px); width:426px; height:2px; background:var(--accent); opacity:.45;"></div>
+        <div style="position:absolute; left:571px; top:calc(50% + 30px); width:2px; height:46px; background:var(--accent); opacity:.45;"></div>
+        <div style="position:absolute; left:300px; top:calc(50% + 84px); font-family:'JetBrains Mono'; font-size:11px; color:var(--accent-ink); letter-spacing:.16em;">↺ loop until solved</div>
+        <div class="arrow" style="left:656px; top:50%; width:48px;"></div>
+        <div class="node accent" style="left:704px; top:50%; transform:translateY(-50%); width:80px; height:70px; font-size:18px; color:var(--accent-ink);">✓</div>
+        <span class="label">reason + act</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Agents</span>
+        <span class="pill"><span class="dot"></span>Tool use</span>
+        <span class="pill"><span class="dot"></span>Multi-step tasks</span>
+      </div>
+    </div>
+    <div class="botbar"><span>09 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 10 · RAGAS ===================== -->
+  <section class="concept" data-screen-label="10 RAGAS">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · EVALUATION</span>
+      <span class="counter">TERM <b>09</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">RAG Assessment Framework <span class="fam">· evaluation</span></span>
+      <h2 class="term">RAGAS</h2>
+      <div class="expansion">faithfulness · relevance · recall</div>
+      <p class="definition">A framework that <span class="hl">scores how good your RAG system is</span> — measuring hallucination, retrieval quality, and answer relevance.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame" style="display:flex; align-items:center; justify-content:space-around; padding:0 48px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <div style="position:relative; width:78px; height:158px; background:#FFFFFF; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden;"><div style="position:absolute; left:0; right:0; bottom:0; height:78%; background:var(--accent); opacity:0.85;"></div></div>
+          <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); letter-spacing:.12em;">FAITHFUL</div>
+          <div style="font-family:'JetBrains Mono'; font-size:18px; color:var(--ink); font-weight:600;">0.78</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <div style="position:relative; width:78px; height:158px; background:#FFFFFF; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden;"><div style="position:absolute; left:0; right:0; bottom:0; height:91%; background:var(--accent); opacity:0.85;"></div></div>
+          <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); letter-spacing:.12em;">RELEVANT</div>
+          <div style="font-family:'JetBrains Mono'; font-size:18px; color:var(--ink); font-weight:600;">0.91</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <div style="position:relative; width:78px; height:158px; background:#FFFFFF; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden;"><div style="position:absolute; left:0; right:0; bottom:0; height:64%; background:var(--accent); opacity:0.85;"></div></div>
+          <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); letter-spacing:.12em;">RECALL</div>
+          <div style="font-family:'JetBrains Mono'; font-size:18px; color:var(--ink); font-weight:600;">0.64</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <div style="position:relative; width:78px; height:158px; background:#FFFFFF; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden;"><div style="position:absolute; left:0; right:0; bottom:0; height:85%; background:var(--accent); opacity:0.85;"></div></div>
+          <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); letter-spacing:.12em;">CORRECT</div>
+          <div style="font-family:'JetBrains Mono'; font-size:18px; color:var(--ink); font-weight:600;">0.85</div>
+        </div>
+        <span class="label">eval suite</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>RAG eval</span>
+        <span class="pill"><span class="dot"></span>Hallucination scoring</span>
+        <span class="pill"><span class="dot"></span>CI for AI</span>
+      </div>
+    </div>
+    <div class="botbar"><span>10 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 11 · RDBMS ===================== -->
+  <section class="concept" data-screen-label="11 RDBMS">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · DATA</span>
+      <span class="counter">TERM <b>10</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Relational Database Management System <span class="fam">· data</span></span>
+      <h2 class="term">RDBMS</h2>
+      <div class="expansion">tables · rows · SQL</div>
+      <p class="definition"><span class="hl">Tables, rows, and SQL</span> — the classic data backbone. Still where most of your &ldquo;AI app&rsquo;s&rdquo; real state actually lives.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:540px; border:1px solid var(--line-strong); border-radius:10px; overflow:hidden; font-family:'JetBrains Mono',monospace; font-size:13px; background:#FFFFFF;">
+          <div style="display:grid; grid-template-columns:60px 1fr 1fr 1fr; background:var(--accent-soft); color:var(--accent-ink); padding:11px 16px; letter-spacing:.14em; border-bottom:1px solid var(--line);"><div>ID</div><div>USER</div><div>MODEL</div><div>TOKENS</div></div>
+          <div style="display:grid; grid-template-columns:60px 1fr 1fr 1fr; padding:11px 16px; color:var(--ink-2); border-top:1px solid var(--line);"><div style="color:var(--dim);">01</div><div>alex</div><div>gpt-4o</div><div>1,204</div></div>
+          <div style="display:grid; grid-template-columns:60px 1fr 1fr 1fr; padding:11px 16px; color:var(--ink-2); border-top:1px solid var(--line);"><div style="color:var(--dim);">02</div><div>priya</div><div>claude</div><div>842</div></div>
+          <div style="display:grid; grid-template-columns:60px 1fr 1fr 1fr; padding:11px 16px; color:var(--ink-2); border-top:1px solid var(--line);"><div style="color:var(--dim);">03</div><div>maya</div><div>llama-3</div><div>3,011</div></div>
+          <div style="display:grid; grid-template-columns:60px 1fr 1fr 1fr; padding:11px 16px; color:var(--muted); border-top:1px solid var(--line);"><div style="color:var(--dim);">…</div><div>…</div><div>…</div><div>…</div></div>
+        </div>
+        <span class="label">structured · queryable</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Postgres</span>
+        <span class="pill"><span class="dot"></span>MySQL</span>
+        <span class="pill"><span class="dot"></span>Transactional apps</span>
+      </div>
+    </div>
+    <div class="botbar"><span>11 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 12 · Replication ===================== -->
+  <section class="concept" data-screen-label="12 Replication">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · INFRASTRUCTURE</span>
+      <span class="counter">TERM <b>11</b> / 11</span>
+    </div>
+    <div class="body">
+      <span class="tag">Distributed Systems <span class="fam">· infrastructure</span></span>
+      <h2 class="term smaller">Replication</h2>
+      <div class="expansion">primary → replica → replica</div>
+      <p class="definition">Keep <span class="hl">copies of your data across machines</span> so nothing goes down when one server does. The boring layer behind every production app.</p>
+    </div>
+    <div class="diagram">
+      <div class="frame">
+        <div class="node accent" style="left:120px; top:50%; transform:translateY(-50%); width:144px; height:90px; flex-direction:column;"><div style="font-size:11px; letter-spacing:.18em;">PRIMARY</div><div style="font-size:24px; font-weight:600; margin-top:6px;">DB</div></div>
+        <div class="arrow" style="left:264px; top:38%; width:196px;"></div>
+        <div class="arrow" style="left:264px; top:50%; width:196px;"></div>
+        <div class="arrow" style="left:264px; top:62%; width:196px;"></div>
+        <div class="node" style="left:480px; top:30px; width:148px; height:60px; flex-direction:column;"><div style="font-size:10px; color:var(--dim);">REPLICA · 01</div><div style="font-size:18px; font-weight:600;">DB</div></div>
+        <div class="node" style="left:480px; top:110px; width:148px; height:60px; flex-direction:column;"><div style="font-size:10px; color:var(--dim);">REPLICA · 02</div><div style="font-size:18px; font-weight:600;">DB</div></div>
+        <div class="node" style="left:480px; top:190px; width:148px; height:60px; flex-direction:column;"><div style="font-size:10px; color:var(--dim);">REPLICA · 03</div><div style="font-size:18px; font-weight:600;">DB</div></div>
+        <span class="label">high availability</span>
+      </div>
+    </div>
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>Production DBs</span>
+        <span class="pill"><span class="dot"></span>HA systems</span>
+        <span class="pill"><span class="dot"></span>Read scaling</span>
+      </div>
+    </div>
+    <div class="botbar"><span>12 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 13 · TOOL DIVIDER ===================== -->
+  <section class="divider invert" data-screen-label="13 Tool">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · SECTION 02</span>
+      <span class="counter">TOOL</span>
+    </div>
+    <div class="count">R</div>
+    <div class="wrap">
+      <div class="eyebrow">↓ up next · tool</div>
+      <h2>Tool<br/><em>next.</em></h2>
+      <p>Beyond the <b>11 R-words</b> — the one tool the whole R-stack quietly runs on.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="botbar"><span>13 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 14 · REDIS (TOOL) ===================== -->
+  <section class="tool" data-screen-label="14 Redis">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · TOOL</span>
+      <span class="counter">TOOL <b>01</b> / 01</span>
+    </div>
+    <div class="body">
+      <span class="kind">In-memory data store</span>
+      <h2 class="name">Redis</h2>
+      <div class="tagline">key · value · vector · queue</div>
+      <p class="what">An <span class="hl">in-memory data store</span> for caching, queues, pub/sub, and now vector search — at microsecond latency. The &ldquo;fast layer&rdquo; in front of your slower database.</p>
+    </div>
+    <div class="logo-slot"><img src="assets/redis-logo.png" alt="Redis" /></div>
+    <div class="card">
+      <div class="row" style="margin-bottom:28px;">
+        <div class="col"><h4>What it is</h4><p>A key-value store that keeps data in RAM, not on disk.</p></div>
+        <div class="col"><h4>Why devs use it</h4><p>Sub-millisecond reads, a dead-simple API, runs anywhere.</p></div>
+      </div>
+      <div class="row">
+        <div class="col"><h4>In AI stacks</h4><p>LLM response caching, session memory, semantic search.</p></div>
+        <div class="col"><h4>Pairs with</h4><p>RAG pipelines · agent memory · rate-limiters · queues.</p></div>
+      </div>
+    </div>
+    <div class="botbar"><span>14 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 15 · SPOTLIGHT DIVIDER ===================== -->
+  <section class="divider invert" data-screen-label="15 Spotlight">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · SECTION 03</span>
+      <span class="counter">SPOTLIGHT</span>
+    </div>
+    <div class="count">R</div>
+    <div class="wrap">
+      <div class="eyebrow">↓ up next · people to follow</div>
+      <h2>Spotlight<br/><em>next.</em></h2>
+      <p>The <b>high-signal, low-noise</b> people worth a follow to keep your R-stack current.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="botbar"><span>15 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 16 · CREATOR (Rohan Paul) ===================== -->
+  <section class="tool creator" data-screen-label="16 Rohan Paul">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · SPOTLIGHT · PEOPLE</span>
+      <span class="counter">PEOPLE <b>01</b> / 01</span>
+    </div>
+    <div class="body">
+      <span class="kind">High-signal, low-noise</span>
+      <h2 class="name">Rohan Paul</h2>
+      <div class="tagline">X &middot; @rohanpaul_ai</div>
+      <p class="what">Daily <span class="hl">AI-engineering threads</span>, paper TL;DRs, and model news &mdash; one of the fastest feeds for keeping your R-stack current.</p>
+    </div>
+    <div class="avatar"><img src="assets/rohan-paul.png" alt="Rohan Paul" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="card">
+      <div class="row" style="margin-bottom:28px;">
+        <div class="col"><h4>What he posts</h4><p>AI-engineering threads &amp; paper TL;DRs, daily.</p></div>
+        <div class="col"><h4>Why follow</h4><p>Keeps your R-stack current &mdash; RAG, agents, evals.</p></div>
+      </div>
+      <div class="row">
+        <div class="col"><h4>Find him</h4><p>x.com/rohanpaul_ai &middot; AI newsletter.</p></div>
+        <div class="col"><h4>Best for</h4><p>Leveling up from 0 &rarr; 1, fast.</p></div>
+      </div>
+    </div>
+    <div class="botbar"><span>16 / 17</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 17 · RECAP + CTA ===================== -->
+  <section class="recap invert" data-screen-label="17 Recap">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER R · RECAP</span>
+      <span class="counter">LV.1 UNLOCKED</span>
+    </div>
+    <div class="head">
+      <h2>The <em>R</em> stack,<br/>in one card.</h2>
+      <p class="sub">Save it for later. Drop a comment if there&#x2019;s an R-term you&#x2019;d add.</p>
+    </div>
+    <div class="recap-grid">
+      <div class="item"><span class="n">01</span><span class="t">RNN</span><span class="d">sequences</span></div>
+      <div class="item"><span class="n">02</span><span class="t">ReLU</span><span class="d">activation</span></div>
+      <div class="item"><span class="n">03</span><span class="t">RL</span><span class="d">trial &amp; reward</span></div>
+      <div class="item"><span class="n">04</span><span class="t">RLHF</span><span class="d">alignment</span></div>
+      <div class="item"><span class="n">05</span><span class="t">Reasoning</span><span class="d">thinking</span></div>
+      <div class="item"><span class="n">06</span><span class="t">RAG</span><span class="d">retrieval</span></div>
+      <div class="item"><span class="n">07</span><span class="t">Reranker</span><span class="d">re-order</span></div>
+      <div class="item"><span class="n">08</span><span class="t">ReAct</span><span class="d">agents</span></div>
+      <div class="item"><span class="n">09</span><span class="t">RAGAS</span><span class="d">rag eval</span></div>
+      <div class="item"><span class="n">10</span><span class="t">RDBMS</span><span class="d">sql</span></div>
+      <div class="item" style="grid-column: span 2;"><span class="n">11</span><span class="t">Replication</span><span class="d">high availability</span></div>
+      <div class="item tool" style="grid-column: span 2;"><span class="n">+</span><span class="t">Redis</span><span class="d">tool of the letter</span></div>
+      <div class="item tool" style="grid-column: span 2;"><span class="n">@</span><span class="t">Rohan Paul</span><span class="d">people · @rohanpaul_ai</span></div>
+    </div>
+    <div class="cta">
+      <div class="left">
+        Save it. Share it. See you for S.
+        <span class="hint">AI Glossary · Letter R · Level 1 unlocked</span>
+      </div>
+      <div class="next">Up next<span class="S">S</span></div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="image-slot.js"></script>
+<script src="deck-stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI Glossary · Letter {{LETTER}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<!--
+  ============================================================================
+  AI GLOSSARY CAROUSEL · TEMPLATE  (1080 × 1350 · LinkedIn portrait)
+  ----------------------------------------------------------------------------
+  HOW TO USE
+  1. Find every {{TOKEN}} and replace with this letter's content.
+  2. Duplicate the TERM <section> block once per glossary term, in order
+     foundations → modern → agents → eval → infra. Build each diagram from
+     divs (see the DIAGRAM RECIPES comment lower down).
+  3. Keep the slide ORDER fixed:
+        cover · terms… · TOOL divider · tool · SPOTLIGHT divider · people · recap
+  4. Renumber every footer "NN / TOTAL" where TOTAL = (#terms + 6).
+  5. Drop the tool logo and the person's photo into assets/ and point the
+     <img> tags at them.
+  Full reference: see "Build Spec.md". Do not change the CSS — only content.
+  ============================================================================
+-->
+<style>
+  :root {
+    --paper: #F4F1EA;          /* warm ivory */
+    --paper-card: #FBFAF6;     /* lighter card */
+    --ink: #1A1916;            /* warm near-black */
+    --ink-2: #3C3933;
+    --muted: #6E6A60;
+    --dim: #9C968A;
+    --line: rgba(26,25,22,0.12);
+    --line-strong: rgba(26,25,22,0.24);
+    --accent: #5A33E0;         /* the one violet accent */
+    --accent-ink: #43249E;     /* darker violet for text on paper */
+    --accent-soft: rgba(90,51,224,0.08);
+    --accent-line: rgba(90,51,224,0.32);
+    --pad: 96px;
+    --radius: 22px;
+  }
+
+  html, body { margin: 0; background: #E7E2D8; color: var(--ink); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  section {
+    position: relative;
+    width: 1080px; height: 1350px;
+    background: var(--paper); color: var(--ink);
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  section::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(26,25,22,0.06) 1.2px, transparent 1.2px);
+    background-size: 30px 30px; background-position: -1px -1px; pointer-events: none;
+    mask-image: radial-gradient(ellipse at 50% 35%, black 0%, black 45%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 0%, black 45%, transparent 85%);
+  }
+
+  /* ---- top / bottom bars ---- */
+  .topbar { position: absolute; top: 64px; left: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; z-index: 3; }
+  .topbar .brand { display: inline-flex; align-items: center; gap: 13px; }
+  .topbar .counter { color: var(--dim); }
+  .topbar .counter b { color: var(--ink); font-weight: 600; }
+  .levelmark { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .levelmark i { width: 5px; background: var(--ink); border-radius: 1.5px; display: block; }
+  .levelmark i:nth-child(1) { height: 8px; }
+  .levelmark i:nth-child(2) { height: 14px; }
+  .levelmark i:nth-child(3) { height: 20px; background: var(--accent); }
+  .botbar { position: absolute; bottom: 64px; left: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--dim); letter-spacing: 0.16em; text-transform: uppercase; z-index: 3; }
+  .botbar .swipe { display: inline-flex; gap: 11px; align-items: center; color: var(--muted); }
+  .botbar .swipe svg { width: 16px; height: 16px; }
+
+  /* ---- inverted (ink) slides: two dividers + recap ---- */
+  section.invert { background: var(--ink); color: var(--paper); }
+  section.invert::before { background-image: radial-gradient(rgba(255,255,255,0.07) 1.2px, transparent 1.2px); }
+  .invert .topbar { color: rgba(244,241,234,0.55); }
+  .invert .topbar .counter { color: rgba(244,241,234,0.45); }
+  .invert .topbar .counter b { color: var(--paper); }
+  .invert .levelmark i { background: rgba(244,241,234,0.85); }
+  .invert .levelmark i:nth-child(3) { background: #A98BFF; }
+  .invert .botbar { color: rgba(244,241,234,0.45); }
+  .invert .botbar .swipe { color: rgba(244,241,234,0.7); }
+
+  /* ---- COVER ---- */
+  .cover .mega { position: absolute; top: 33%; left: 50%; transform: translate(-50%, -50%); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 560px; line-height: 0.8; letter-spacing: -0.04em; color: var(--accent); z-index: 1; }
+  .cover .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 660px; background: linear-gradient(to top, var(--paper) 46%, rgba(244,241,234,0.92) 64%, transparent 100%); z-index: 2; pointer-events: none; }
+  .cover-brand { position: absolute; top: 64px; left: var(--pad); z-index: 4; display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .cover .toptag { position: absolute; top: 64px; right: var(--pad); z-index: 4; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+  .cover .headline { position: absolute; bottom: 200px; left: var(--pad); right: var(--pad); z-index: 4; }
+  .cover .chip { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 9px 16px; border-radius: 999px; margin-bottom: 30px; }
+  .cover .headline h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 84px; line-height: 1.0; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); max-width: 880px; text-wrap: balance; }
+  .cover .headline h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+  .cover .headline p { margin: 26px 0 0; color: var(--muted); font-size: 24px; line-height: 1.5; max-width: 760px; font-weight: 400; }
+  .cover .headline p b { color: var(--ink); font-weight: 600; }
+
+  /* ---- TERM (concept) ---- */
+  .concept .body { position: absolute; top: 158px; left: var(--pad); right: var(--pad); z-index: 3; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); padding: 9px 16px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); margin-bottom: 30px; }
+  .tag .fam { color: var(--dim); }
+  .concept .term { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 132px; line-height: 0.9; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); }
+  .concept .term.smaller { font-size: 104px; }   /* ~5-7 chars */
+  .concept .term.smallest { font-size: 80px; }   /* long words / multi-word */
+  .concept .expansion { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 20px; color: var(--muted); letter-spacing: 0.01em; font-weight: 500; }
+  /* Definition holds the FULL glossary explanation verbatim, so type is small. */
+  .concept .definition { margin: 30px 0 0; font-size: 26px; line-height: 1.42; font-weight: 500; color: var(--ink-2); max-width: 912px; text-wrap: pretty; letter-spacing: -0.008em; }
+  .definition .hl { color: var(--accent-ink); font-weight: 600; background-image: linear-gradient(transparent 66%, rgba(90,51,224,0.16) 66%); }
+  .used-in { position: absolute; left: var(--pad); right: var(--pad); bottom: 540px; z-index: 3; }
+  .used-in .label { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; max-width: 860px; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper-card); color: var(--ink-2); font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); flex: 0 0 auto; }
+
+  /* ---- DIAGRAM ---- */
+  .diagram { position: absolute; left: var(--pad); right: var(--pad); bottom: 150px; height: 300px; z-index: 2; display: flex; align-items: center; justify-content: center; }
+  .diagram .frame { position: relative; width: 100%; height: 100%; border-radius: var(--radius); background: var(--paper-card); border: 1px solid var(--line); box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5); overflow: hidden; }
+  .diagram .frame::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(26,25,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(26,25,22,0.05) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse at 50% 50%, black 0%, transparent 78%); -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 0%, transparent 78%); }
+  /* Real glossary diagram IMAGE: white frame (or .dark for dark-bg images), contained. */
+  .diagram .frame.img { background: #FFFFFF; }
+  .diagram .frame.img::before { display: none; }
+  .diagram .frame.img img { width: 100%; height: 100%; object-fit: contain; padding: 18px; box-sizing: border-box; }
+  .diagram .frame.img.dark { background: #0C0C12; }
+  .diagram .label { position: absolute; bottom: 14px; right: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--dim); letter-spacing: 0.14em; text-transform: uppercase; z-index: 2; }
+  .diagram .frame.img.dark .label { color: rgba(255,255,255,0.5); }
+  .node { position: absolute; background: #FFFFFF; border: 1px solid var(--line-strong); color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 14px; border-radius: 13px; display: flex; align-items: center; justify-content: center; letter-spacing: 0.04em; box-shadow: 0 3px 10px -6px rgba(26,25,22,0.4); }
+  .node.accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 6px 18px -10px rgba(90,51,224,0.6); }
+  .node.muted { color: var(--muted); }
+  .arrow { position: absolute; height: 2px; background: var(--accent); opacity: 0.55; }
+  .arrow::after { content: ""; position: absolute; right: -1px; top: -3px; width: 8px; height: 8px; border-right: 2px solid var(--accent); border-top: 2px solid var(--accent); transform: rotate(45deg); }
+
+  /* ---- DIVIDER (inverted) ---- */
+  .divider .wrap { position: absolute; inset: var(--pad); display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .divider .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.2em; text-transform: uppercase; color: #A98BFF; margin-bottom: 28px; }
+  .divider h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 128px; line-height: 0.94; font-weight: 700; letter-spacing: -0.035em; color: var(--paper); }
+  .divider h2 em { font-style: normal; color: #A98BFF; }
+  .divider p { margin: 40px 0 0; font-size: 32px; line-height: 1.4; font-weight: 400; color: rgba(244,241,234,0.72); max-width: 740px; text-wrap: pretty; }
+  .divider p b { color: var(--paper); font-weight: 600; }
+  .divider .rule { margin-top: 44px; width: 120px; height: 4px; border-radius: 2px; background: #A98BFF; }
+  .divider .count { position: absolute; bottom: var(--pad); right: var(--pad); font-family: 'Space Grotesk', sans-serif; font-size: 200px; font-weight: 700; line-height: 0.8; color: rgba(169,139,255,0.14); z-index: 2; letter-spacing: -0.04em; }
+
+  /* ---- TOOL + PEOPLE ---- */
+  .tool .body { position: absolute; top: 158px; left: var(--pad); right: var(--pad); z-index: 3; }
+  .tool .kind { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); padding: 9px 16px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); margin-bottom: 30px; }
+  .tool .name { font-family: 'Space Grotesk', sans-serif; font-size: 134px; line-height: 0.9; font-weight: 700; letter-spacing: -0.04em; margin: 0; color: var(--ink); }
+  .tool .tagline { margin-top: 14px; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 22px; }
+  .tool .what { margin-top: 48px; font-size: 33px; line-height: 1.38; font-weight: 500; color: var(--ink-2); max-width: 580px; text-wrap: pretty; letter-spacing: -0.01em; }
+  .tool .what .hl { color: var(--accent-ink); font-weight: 600; }
+  .tool .logo-slot { position: absolute; top: 188px; right: var(--pad); width: 330px; height: 132px; z-index: 4; border-radius: 20px; border: 1px solid var(--line); background: var(--paper-card); box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5); overflow: hidden; }
+  .tool .logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 26px 32px; box-sizing: border-box; }
+  .tool .card { position: absolute; left: var(--pad); right: var(--pad); bottom: 200px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5); padding: 40px 44px; z-index: 3; }
+  .tool .card .row { display: flex; gap: 40px; }
+  .tool .card .col { flex: 1; }
+  .tool .card h4 { margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: var(--accent-ink); text-transform: uppercase; }
+  .tool .card p { margin: 0; font-size: 23px; line-height: 1.42; color: var(--ink-2); font-weight: 500; letter-spacing: -0.005em; }
+  .creator .name { font-size: 78px; max-width: 600px; line-height: 1.0; }
+  .creator .name.long { font-size: 58px; }   /* for long full names */
+  .creator .what { margin-top: 32px; font-size: 25px; line-height: 1.46; max-width: 600px; }
+  .creator .avatar { position: absolute; top: 176px; right: var(--pad); width: 220px; height: 220px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-card); box-shadow: 0 18px 40px -28px rgba(26,25,22,0.5); overflow: hidden; z-index: 4; }
+  .creator .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* A brand/channel (logo, not a face) goes in a SQUARE tile, never cropped round. */
+  .creator .avatar.brand { border-radius: 34px; background: #0C0C12; border-color: rgba(255,255,255,0.1); }
+  .creator .avatar.brand img { object-fit: contain; padding: 36px; box-sizing: border-box; }
+
+  /* ---- RECAP (inverted) ---- */
+  .recap .head { position: absolute; top: 150px; left: var(--pad); right: var(--pad); z-index: 3; }
+  .recap h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 84px; line-height: 0.98; font-weight: 700; letter-spacing: -0.035em; color: var(--paper); }
+  .recap h2 em { font-style: normal; color: #A98BFF; }
+  .recap .sub { margin-top: 20px; color: rgba(244,241,234,0.68); font-size: 23px; max-width: 760px; }
+  .recap-grid { position: absolute; left: var(--pad); right: var(--pad); top: 388px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; z-index: 3; }
+  .recap-grid .item { border: 1px solid rgba(244,241,234,0.14); border-radius: 14px; padding: 17px 20px; background: rgba(244,241,234,0.04); display: flex; align-items: baseline; gap: 14px; }
+  .recap-grid .item .n { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A98BFF; letter-spacing: 0.12em; min-width: 26px; }
+  .recap-grid .item .t { font-family: 'Space Grotesk', sans-serif; font-size: 25px; font-weight: 600; letter-spacing: -0.01em; color: var(--paper); }
+  .recap-grid .item .d { font-size: 14px; color: rgba(244,241,234,0.5); margin-left: auto; font-family: 'JetBrains Mono', monospace; text-transform: lowercase; letter-spacing: 0; }
+  .recap-grid .item.tool { border-color: rgba(169,139,255,0.4); background: rgba(169,139,255,0.08); }
+  .recap-grid .item.tool .t { color: #C9B6FF; }
+  .recap .cta { position: absolute; left: var(--pad); right: var(--pad); bottom: 130px; z-index: 3; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(244,241,234,0.16); padding-top: 32px; }
+  .recap .cta .left { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--paper); }
+  .recap .cta .left .hint { display: block; margin-top: 8px; font-size: 15px; color: rgba(244,241,234,0.5); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 500; }
+  .recap .cta .next { display: inline-flex; align-items: center; gap: 16px; padding: 18px 26px; border-radius: 14px; background: var(--accent); color: #FFFFFF; font-weight: 600; font-size: 22px; letter-spacing: -0.01em; font-family: 'Space Grotesk', sans-serif; }
+  .recap .cta .next .S { font-weight: 700; font-size: 30px; line-height: 1; padding: 0 2px; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1080" height="1350">
+
+  <!-- ============================ 01 · COVER ============================ -->
+  <section class="cover" data-screen-label="01 Cover">
+    <div class="cover-brand"><span class="levelmark"><i></i><i></i><i></i></span>AI GLOSSARY · A→Z</div>
+    <div class="toptag">LETTER {{LETTER}}</div>
+    <div class="mega">{{LETTER}}</div>
+    <div class="scrim"></div>
+    <div class="headline">
+      <span class="chip"><span class="levelmark"><i></i><i></i><i></i></span>LV.0 → LV.1 · AI ENGINEER</span>
+      <h1>The {{N}} {{LETTER}}&#x2019;s that move you from <em>Level&nbsp;0&nbsp;&rarr;&nbsp;1</em> AI engineer.</h1>
+      <p>{{TERM_A}}, {{TERM_B}} and more. <b>Plain-English</b> definitions, one swipe each, plus the one tool the whole stack runs on and the people to follow.</p>
+    </div>
+    <div class="botbar"><span>01 / {{TOTAL}}</span><span class="swipe">Swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== 02…(N+1) · TERM (duplicate me, one per term) ===================== -->
+  <!--
+    DEFINITION: paste the glossary's FULL explanation text VERBATIM (do not paraphrase
+    or shorten). Wrap ONE key phrase in <span class="hl">. The type is sized small so
+    the complete 2-3 sentence definition fits.
+
+    DIAGRAM: two options.
+     (A) REAL IMAGE from the glossary  →  <div class="frame img"> (add .dark for a
+         dark-background image).  <img> is contained on a clean tile.
+     (B) NO image  →  BUILD it from divs. Pick the pattern by the concept's SHAPE:
+      • sequence/recurrence → unrolled .node row + a loop arc labelled "memory"
+      • pipeline/process    → left-to-right .node chain, highlight one .node.accent
+      • loop/agent cycle    → 3 nodes + a return .arrow + "loop" label
+      • math function       → tiny plotted axis (two lines) + the curve
+      • scores/metrics      → labelled bar columns with values
+      • table/structured    → a mono CSS-grid with a header row + rows
+      • fan-out/distribution→ one primary .node.accent to N replica .nodes
+    Nodes are absolutely positioned inside .frame. Arrows are 2px bars.
+  -->
+  <section class="concept" data-screen-label="02 {{TERM}}">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER {{LETTER}} · {{FAMILY}}</span>
+      <span class="counter">TERM <b>01</b> / {{N}}</span>
+    </div>
+    <div class="body">
+      <span class="tag">{{FULL_NAME}} <span class="fam">· {{family}}</span></span>
+      <h2 class="term">{{TERM}}</h2>           <!-- add class "smaller" / "smallest" for longer/multi-word terms -->
+      <div class="expansion">{{expansion · terse · flow}}</div>
+      <p class="definition">{{FULL glossary explanation, verbatim, with the }}<span class="hl">{{key phrase}}</span>{{ highlighted.}}</p>
+    </div>
+
+    <!-- OPTION A · real glossary image. Use .frame img (or .frame img dark). -->
+    <div class="diagram"><div class="frame img"><img src="assets/{{diagram-image}}.png" alt="{{TERM}} diagram" /><span class="label">{{caption}}</span></div></div>
+
+    <!-- OPTION B · no image, build it (delete Option A above if you use this):
+    <div class="diagram">
+      <div class="frame">
+        <div class="node" style="left:60px; top:50%; transform:translateY(-50%); width:130px; height:64px;">INPUT</div>
+        <div class="arrow" style="left:190px; top:50%; width:80px;"></div>
+        <div class="node accent" style="left:270px; top:50%; transform:translateY(-50%); width:170px; height:64px;">{{STEP}}</div>
+        <div class="arrow" style="left:440px; top:50%; width:80px;"></div>
+        <div class="node" style="left:520px; top:50%; transform:translateY(-50%); width:150px; height:64px;">OUTPUT</div>
+        <span class="label">{{caption}}</span>
+      </div>
+    </div>
+    -->
+    <div class="used-in">
+      <div class="label">USED IN</div>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>{{use 1}}</span>
+        <span class="pill"><span class="dot"></span>{{use 2}}</span>
+        <span class="pill"><span class="dot"></span>{{use 3}}</span>
+      </div>
+    </div>
+    <div class="botbar"><span>02 / {{TOTAL}}</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== TOOL DIVIDER (inverted) ===================== -->
+  <section class="divider invert" data-screen-label="Tool">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER {{LETTER}} · SECTION 02</span>
+      <span class="counter">TOOL</span>
+    </div>
+    <div class="count">{{LETTER}}</div>
+    <div class="wrap">
+      <div class="eyebrow">↓ up next · tool</div>
+      <h2>Tool<br/><em>next.</em></h2>
+      <p>Beyond the <b>{{N}} {{LETTER}}-words</b>: the one tool the whole {{LETTER}}-stack quietly runs on.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="botbar"><span>NN / {{TOTAL}}</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== TOOL ===================== -->
+  <section class="tool" data-screen-label="{{TOOL}}">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER {{LETTER}} · TOOL</span>
+      <span class="counter">TOOL <b>01</b> / 01</span>
+    </div>
+    <div class="body">
+      <span class="kind">{{tool category}}</span>
+      <h2 class="name">{{TOOL}}</h2>
+      <div class="tagline">{{terse · capability · list}}</div>
+      <p class="what">{{One sentence on what it is, with a }}<span class="hl">{{key phrase}}</span>{{.}}</p>
+    </div>
+    <div class="logo-slot"><img src="assets/{{tool-logo}}.png" alt="{{TOOL}}" /></div>
+    <div class="card">
+      <div class="row" style="margin-bottom:28px;">
+        <div class="col"><h4>What it is</h4><p>{{…}}</p></div>
+        <div class="col"><h4>Why devs use it</h4><p>{{…}}</p></div>
+      </div>
+      <div class="row">
+        <div class="col"><h4>In AI stacks</h4><p>{{…}}</p></div>
+        <div class="col"><h4>Pairs with</h4><p>{{…}}</p></div>
+      </div>
+    </div>
+    <div class="botbar"><span>NN / {{TOTAL}}</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== SPOTLIGHT DIVIDER (inverted) ===================== -->
+  <section class="divider invert" data-screen-label="Spotlight">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER {{LETTER}} · SECTION 03</span>
+      <span class="counter">SPOTLIGHT</span>
+    </div>
+    <div class="count">{{LETTER}}</div>
+    <div class="wrap">
+      <div class="eyebrow">↓ up next · people to follow</div>
+      <h2>Spotlight<br/><em>next.</em></h2>
+      <p>The <b>high-signal, low-noise</b> people worth a follow to keep your {{LETTER}}-stack current.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="botbar"><span>NN / {{TOTAL}}</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== PEOPLE · ONE SLIDE PER PERSON (duplicate me) =====================
+    Counter = PERSON nn / {{P}} where {{P}} = number of people.
+    A real human  →  <div class="avatar"> with their photo.
+    A brand/channel (logo, not a face)  →  <div class="avatar brand"> (square tile, logo contained).
+    Long full names: add class "long" to .name.
+    The "what" paragraph = the glossary explanation VERBATIM. -->
+  <section class="tool creator" data-screen-label="{{PERSON}}">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER {{LETTER}} · SPOTLIGHT · PEOPLE</span>
+      <span class="counter">PERSON <b>01</b> / {{P}}</span>
+    </div>
+    <div class="body">
+      <span class="kind">High-signal, low-noise</span>
+      <h2 class="name">{{PERSON}}</h2>                  <!-- add class "long" for long names -->
+      <div class="tagline">{{platform}} &middot; @{{handle}}</div>
+      <p class="what">{{FULL glossary explanation, verbatim, with the }}<span class="hl">{{key phrase}}</span>{{ highlighted.}}</p>
+    </div>
+    <!-- human → .avatar ;  brand/channel → .avatar brand -->
+    <div class="avatar"><img src="assets/{{person-photo}}.png" alt="{{PERSON}}" /></div>
+    <div class="card">
+      <div class="row">
+        <div class="col"><h4>Find them</h4><p>{{handle / site}}</p></div>
+        <div class="col"><h4>Best for</h4><p>{{…}}</p></div>
+      </div>
+    </div>
+    <div class="botbar"><span>NN / {{TOTAL}}</span><span class="swipe">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </section>
+
+  <!-- ===================== RECAP (inverted) ===================== -->
+  <section class="recap invert" data-screen-label="Recap">
+    <div class="topbar">
+      <span class="brand"><span class="levelmark"><i></i><i></i><i></i></span>LETTER {{LETTER}} · RECAP</span>
+      <span class="counter">LV.1 UNLOCKED</span>
+    </div>
+    <div class="head">
+      <h2>The <em>{{LETTER}}</em> stack,<br/>in one card.</h2>
+      <p class="sub">Save it for later. Drop a comment if there&#x2019;s a {{LETTER}}-term you&#x2019;d add.</p>
+    </div>
+    <div class="recap-grid">
+      <!-- one .item per term; .n = number, .t = term, .d = 1–2 word gloss -->
+      <div class="item"><span class="n">01</span><span class="t">{{TERM}}</span><span class="d">{{gloss}}</span></div>
+      <!-- … repeat … -->
+      <div class="item tool" style="grid-column: span 2;"><span class="n">+</span><span class="t">{{TOOL}}</span><span class="d">tool of the letter</span></div>
+      <div class="item tool" style="grid-column: span 2;"><span class="n">@</span><span class="t">{{PERSON}}</span><span class="d">people · @{{handle}}</span></div>
+    </div>
+    <div class="cta">
+      <div class="left">
+        Save it. Share it. See you for {{NEXT}}.
+        <span class="hint">AI Glossary · Letter {{LETTER}} · Level 1 unlocked</span>
+      </div>
+      <div class="next">Up next<span class="S">{{NEXT}}</span></div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>
